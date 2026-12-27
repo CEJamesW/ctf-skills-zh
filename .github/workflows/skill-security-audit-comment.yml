@@ -3,7 +3,7 @@ name: 发布安全审计评论
 
 'on':
   workflow_run:
-    workflows: ["Skill Security Audit"]
+    workflows: ["技能安全审计"]
     types:
       - completed
 
@@ -19,6 +19,7 @@ jobs:
       actions: read
     steps:
       - name: 下载审计报告工件
+        id: download
         uses: actions/github-script@v9
         with:
           script: |
@@ -29,9 +30,11 @@ jobs:
             });
             const match = artifacts.data.artifacts.find(a => a.name === 'security-audit-report');
             if (!match) {
-              core.setFailed('未找到 security-audit-report 工件');
+              core.warning('未找到 security-audit-report 工件，跳过评论。');
+              core.setOutput('found', 'false');
               return;
             }
+            core.setOutput('found', 'true');
             const download = await github.rest.actions.downloadArtifact({
               owner: context.repo.owner,
               repo: context.repo.repo,
@@ -42,11 +45,13 @@ jobs:
             fs.writeFileSync('${{ runner.temp }}/report.zip', Buffer.from(download.data));
 
       - name: 解压工件
+        if: steps.download.outputs.found == 'true'
         run: |
           mkdir -p "${{ runner.temp }}/report"
           unzip -o "${{ runner.temp }}/report.zip" -d "${{ runner.temp }}/report"
 
       - name: 发布或更新 PR 评论
+        if: steps.download.outputs.found == 'true'
         uses: actions/github-script@v9
         with:
           script: |

@@ -160,7 +160,6 @@ stack_chk_addr = arb_read(pie_base + got_stack_chk_offset)
 ```
 
 **5. 对 libc 数据库交叉检索：**
-- https://libc.blukat.me/
 - https://libc.rip/
 - 输入多个泄漏函数地址，识别精确 libc 版本
 
