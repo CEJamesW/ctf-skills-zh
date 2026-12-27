@@ -399,7 +399,7 @@ shellcode = asm(shellcraft.execve("/bin/sh", ["/bin/sh", "-c", "cat /flag*"]))
 ---
 ## BuildKit 守护进程利用以获取构建秘密（BSidesSF 2026）
 
-**模式（builds-as-a-service）：** 挑战接受一个 Dockerfile 并进行构建。构建环境使用带有 `--mount=type=secret,id=flag` 的 Docker BuildKit 在构建过程中注入秘密。暴露的 BuildKit 守护进程（tcp://127.0.0.1:1234）允许提交嵌套构建请求，从而挂载并读取秘密。
+**模式（builds-as-a-service）：** 挑战接受一个 Dockerfile 并进行构建。构建环境使用带有 `--mount=type=secret,id=flag` 的 Docker BuildKit 在构建过程中注入秘密。暴露的 BuildKit 守护进程（`tcp://127.0.0.1:1234`）允许提交嵌套构建请求，从而挂载并读取秘密。
 
 **攻击（两阶段 Dockerfile）：**
 

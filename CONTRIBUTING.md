@@ -153,11 +153,11 @@ pre-commit run --all-files
 
 | 工作流 | 功能说明 |
 |----------|--------------|
-| **Tests** | 运行 `pytest` 测试 `tests/` 目录 |
+| **测试** | 运行 `pytest` 测试 `tests/` 目录 |
 | **Markdown Lint** | 对所有 `.md` 文件运行 markdownlint-cli2 |
-| **Skill Security Audit** | 扫描变更的技能，检测危险模式 |
-| **Link Checker** | 验证所有 `.md` 文件中的 URL |
-| **Lint Scripts** | 对 `scripts/` 目录运行 ruff 和 shellcheck |
+| **技能安全审计** | 扫描变更的技能，检测危险模式 |
+| **链接检查器** | 验证所有 `.md` 文件中的 URL |
+| **脚本代码检查** | 对 `scripts/` 目录运行 ruff 和 shellcheck |
 
 ## 责任使用
 
