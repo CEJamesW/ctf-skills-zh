@@ -150,3 +150,5 @@ curl -v -X POST https://target.com/api -H "Content-Type: application/json" -d '{
 - 数据库：`flag`、`flags`、`secret` 之类表名，或预置 challenge 数据
 - HTTP：自定义响应头、历史响应、隐藏路由、管理导出
 - 浏览器：隐藏 DOM 节点、`data-*` 属性、内联状态对象、source map
+
+
